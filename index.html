@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Global Canvas | Colaboração em Tempo Real</title>
+    <title>Global Canvas | Real-Time Clone</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
     <style>
         body, html {
             margin: 0;
@@ -21,7 +20,6 @@
             width: 100vw;
             height: 100vh;
         }
-        /* Loader inicial para evitar tela preta vazia */
         #initial-loader {
             position: fixed;
             inset: 0;
@@ -56,16 +54,12 @@
 <body>
     <div id="initial-loader">
         <div class="spinner"></div>
-        <p style="margin-top: 20px; color: #94a3b8; font-size: 14px; font-weight: 500;">Carregando Canvas Global...</p>
-        <noscript>
-            <p style="color: #ef4444; margin-top: 20px;">Este site requer JavaScript para funcionar.</p>
-        </noscript>
+        <p style="margin-top: 20px; color: #94a3b8; font-size: 14px; font-weight: 500;">Conectando ao servidor em tempo real...</p>
     </div>
     <div id="root"></div>
     <script>
-        // Remove o loader assim que o React montar o app
         window.addEventListener('load', () => {
-            const observer = new MutationObserver((mutations) => {
+            const observer = new MutationObserver(() => {
                 if (document.getElementById('root').children.length > 0) {
                     const loader = document.getElementById('initial-loader');
                     if(loader) {
