@@ -1,0 +1,5 @@
+{
+  "name": "Global Canvas Clone",
+  "description": "A high-performance real-time collaborative drawing application featuring an infinite canvas, pan/zoom, and live stroke synchronization.",
+  "requestFramePermissions": []
+}
